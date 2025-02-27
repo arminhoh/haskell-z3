@@ -18,7 +18,7 @@ spec = do
   describe "Section: Strategies" $ do
     describe "Section: Introduction" $ do
       it "Apply simplify and solve-eq tactics" $
-        Z3.Monad.evalZ3 simplifySolveEqs `shouldReturn` "(goals\n(goal\n  (not (<= y (- 2.0)))\n  (not (<= y 0.0)))\n)"
+        Z3.Monad.evalZ3 simplifySolveEqs `shouldReturn` "(goals\n(goal\n  (not (<= x 0.0))\n  (not (<= x 2.0)))\n)"
       it "Apply split-clause tactic" $
         Z3.Monad.evalZ3 applySplitClause `shouldReturn` "(goals\n(goal\n  (< x 0.0)\n  (= x (+ y 1.0))\n  (< y 0.0))\n(goal\n  (> x 0.0)\n  (= x (+ y 1.0))\n  (< y 0.0))\n)"
 
